@@ -1072,9 +1072,9 @@ bool
 UnionfsCstore::rename_child_node(const char *oname, const char *nname)
 {
   FsPath opath = get_work_path();
-  opath.push(oname);
+  push_path(opath, oname);
   FsPath npath = get_work_path();
-  npath.push(nname);
+  push_path(npath, nname);
   if (!path_exists(opath) || !path_is_directory(opath)
       || path_exists(npath)) {
     output_internal("cannot rename node [%s,%s,%s]\n",
@@ -1106,9 +1106,9 @@ bool
 UnionfsCstore::copy_child_node(const char *oname, const char *nname)
 {
   FsPath opath = get_work_path();
-  opath.push(oname);
+  push_path(opath, oname);
   FsPath npath = get_work_path();
-  npath.push(nname);
+  push_path(npath, nname);
   if (!path_exists(opath) || !path_is_directory(opath)
       || path_exists(npath)) {
     output_internal("cannot copy node [%s,%s,%s]\n",
